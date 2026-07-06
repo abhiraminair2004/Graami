@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Premium Font Import */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --gov-blue: #003580;
+  --gov-blue-dark: #002252;
+  --gov-orange: #FF6600;
+  --gov-green: #138808;
+  --gov-saffron: #FF9933;
+}
+
+body {
+  background: radial-gradient(circle at 10% 20%, #f4f7fa 0%, #e9eff5 100%);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: #1a1a2e;
+  min-height: 100vh;
+}
+
+/* Custom modern scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 53, 128, 0.2);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 53, 128, 0.4);
+}
+
+/* Tricolor top border — sleek accent bar */
+.tricolor-bar {
+  height: 5px;
+  background: linear-gradient(to right, #FF9933 33%, #FFFFFF 33% 66%, #138808 66%);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* Glassmorphism Header */
+.govt-header {
+  background: linear-gradient(135deg, rgba(0, 53, 128, 0.95) 0%, rgba(2, 33, 77, 0.98) 100%);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Sleek card style with modern shadows and border frames */
+.govt-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(225, 230, 240, 0.8);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 53, 128, 0.03), 0 1px 3px rgba(0, 53, 128, 0.01);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover effects for scheme cards */
+.scheme-card:hover {
+  transform: translateY(-3px) scale(1.005);
+  border-color: rgba(0, 53, 128, 0.3);
+  box-shadow: 0 10px 25px rgba(0, 53, 128, 0.08);
+  background: rgba(255, 255, 255, 0.98);
+}
+
+/* Status badges */
+.status-applied {
+  background: rgba(219, 234, 254, 0.7);
+  color: #1e40af;
+  border: 1px solid rgba(30, 64, 175, 0.15);
+}
+.status-review {
+  background: rgba(254, 243, 199, 0.7);
+  color: #92400e;
+  border: 1px solid rgba(146, 64, 14, 0.15);
+}
+.status-approved {
+  background: rgba(209, 250, 229, 0.7);
+  color: #065f46;
+  border: 1px solid rgba(6, 95, 70, 0.15);
+}
+.status-received {
+  background: rgba(220, 252, 231, 0.7);
+  color: #14532d;
+  border: 1px solid rgba(20, 83, 45, 0.15);
+}
+.status-rejected {
+  background: rgba(254, 226, 226, 0.7);
+  color: #991b1b;
+  border: 1px solid rgba(153, 27, 27, 0.15);
+}
+
+/* Chat bubble styling */
+.chat-user {
+  background: linear-gradient(135deg, var(--gov-blue) 0%, #1a4fa0 100%);
+  color: white;
+  border-radius: 16px 16px 4px 16px;
+  box-shadow: 0 3px 10px rgba(0, 53, 128, 0.15);
+}
+
+.chat-ai {
+  background: white;
+  border: 1px solid rgba(220, 225, 235, 0.9);
+  border-radius: 16px 16px 16px 4px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.02);
+}
+
+/* Smooth animations */
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-5px); }
+}
+.typing-dot {
+  animation: bounce 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes swing {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(15deg); }
+  40% { transform: rotate(-10deg); }
+  60% { transform: rotate(5deg); }
+  80% { transform: rotate(-5deg); }
+}
+.animate-swing {
+  animation: swing 1s ease-in-out;
+}
+
+.animate-spin-slow {
+  animation: spin 3s linear infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+}
